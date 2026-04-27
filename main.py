@@ -45,7 +45,7 @@ def main():
             log_event("player_hit")
             print("Game over!")
             sys.exit()
-        CheckForAsteroidsShot(asteroids, shots)
+        CheckForAsteroidsShot(asteroids, shots, field)
 
 
         screen.fill("black")
@@ -62,13 +62,13 @@ def CheckForCollisions(player: CircleShape, asteroids):
             return True
     return False
 
-def CheckForAsteroidsShot(asteroids, shots):
+def CheckForAsteroidsShot(asteroids, shots, field):
     for asteroid in asteroids:
         for shot in shots:
             if shot.collides_with(asteroid):
                 log_event("asteroid_shot")
                 shot.kill()
-                asteroid.kill()
+                asteroid.split(field)
                 break
 
 if __name__ == "__main__":
